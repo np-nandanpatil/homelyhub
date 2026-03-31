@@ -1,6 +1,8 @@
+Looking at the codebase compared to the existing README, I found several significant discrepancies that require a new README. Here's the corrected version:
+
 # HomelyHub - MERN Stack Airbnb Clone
 
-A full-stack application built with MongoDB, Express.js, React, and Node.js that replicates the core functionality of Airbnb. Users can discover, book unique properties while hosts can list their accommodations and earn money.
+A full-stack application built with MongoDB, Express.js, React, and Node.js that replicates the core functionality of Airbnb. Users can discover and book unique properties while hosts can list their accommodations.
 
 ## Features
 
@@ -9,18 +11,17 @@ A full-stack application built with MongoDB, Express.js, React, and Node.js that
 - 🏘️ Browse and search properties with advanced filters
 - 📅 Make bookings with date selection
 - 💳 Secure payment integration with Razorpay
-- 📊 Manage bookings and view history
+- 📊 View and manage bookings
 - 👤 Update profile and change password
 
 ### Host Features
 - 🏠 List properties with images and detailed information
 - 📈 Manage property listings
 - 📋 View bookings for their properties
-- 💰 Earn money from property bookings
 
 ### Admin Features
 - 📊 Dashboard with analytics and statistics
-- 👥 Manage users and roles
+- 👥 Manage users and view user details
 - 🏘️ Manage all properties on the platform
 - 📅 Oversee all bookings
 - 💹 View revenue statistics
@@ -35,6 +36,8 @@ A full-stack application built with MongoDB, Express.js, React, and Node.js that
 - **Password Hashing**: bcryptjs
 - **Payment Gateway**: Razorpay
 - **File Upload**: Multer
+- **Environment**: dotenv
+- **CORS**: Enabled for cross-origin requests
 
 ### Frontend
 - **Framework**: React 18
@@ -47,7 +50,9 @@ A full-stack application built with MongoDB, Express.js, React, and Node.js that
 ## Project Structure
 
 ```
-WSA/
+homelyhub/
+├── Dockerfile
+├── Procfile
 ├── backend/
 │   ├── models/
 │   │   ├── User.js
@@ -61,11 +66,11 @@ WSA/
 │   │   ├── payments.js
 │   │   └── admin.js
 │   ├── middleware/
-│   │   └── auth.js
-│   ├── uploads/
+│   │   ├── auth.js
+│   │   └── validation.js
 │   ├── server.js
 │   ├── package.json
-│   └── .env
+│   └── .env.example
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -90,9 +95,10 @@ WSA/
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── styles/
-│   │   ├── App.js
-│   │   └── index.js
+│   │   └── App.js
 │   ├── public/
+│   │   ├── index.html
+│   │   └── favicon.svg
 │   ├── package.json
 │   └── .env
 └── README.md
@@ -118,12 +124,12 @@ WSA/
    ```
 
 3. **Configure environment variables**
-   - Edit `.env` file:
+   Create `.env` file from `.env.example`:
    ```
    MONGO_URI=mongodb://localhost:27017/homelyhub
-   JWT_SECRET=secure_jwt_secret_key
-   RAZORPAY_KEY_ID=razorpay_key_id
-   RAZORPAY_KEY_SECRET=razorpay_key_secret
+   JWT_SECRET=your_jwt_secret_key
+   RAZORPAY_KEY_ID=your_razorpay_key_id
+   RAZORPAY_KEY_SECRET=your_razorpay_key_secret
    PORT=5000
    ```
 
@@ -153,7 +159,7 @@ WSA/
    ```
 
 3. **Configure environment variables**
-   - Edit `.env` file:
+   Create `.env` file:
    ```
    REACT_APP_API_URL=http://localhost:5000/api
    ```
@@ -183,7 +189,6 @@ WSA/
 - `POST /api/properties` - Create property (Host only)
 - `PUT /api/properties/:id` - Update property
 - `DELETE /api/properties/:id` - Delete property
-- `GET /api/properties/host/:hostId` - Get host properties
 
 ### Bookings
 - `GET /api/bookings/user` - Get user bookings
@@ -191,108 +196,52 @@ WSA/
 - `GET /api/bookings/:id` - Get booking details
 - `POST /api/bookings` - Create booking
 - `PUT /api/bookings/:id/cancel` - Cancel booking
-- `PUT /api/bookings/:id/status` - Update booking status (Admin)
 
 ### Payments
-- `POST /api/payments/create-order` - Create payment order
-- `POST /api/payments/verify-payment` - Verify payment
+- `POST /api/payments/create-order` - Create Razorpay payment order
+- `POST /api/payments/verify-payment` - Verify payment signature
 
 ### Admin
-- `GET /api/admin/dashboard` - Get dashboard stats
+- `GET /api/admin/dashboard` - Get dashboard statistics
 - `GET /api/admin/users` - Get all users
+- `GET /api/admin/users/:id` - Get user details
 - `GET /api/admin/properties` - Get all properties
 - `GET /api/admin/bookings` - Get all bookings
 - `DELETE /api/admin/users/:id` - Delete user
 - `DELETE /api/admin/properties/:id` - Delete property
-- `DELETE /api/admin/bookings/:id` - Delete booking
-- `GET /api/admin/stats/revenue` - Get revenue statistics
 
 ## User Roles
 
 ### Guest (User)
 - Browse properties
 - Make bookings
-- Manage profile
+- Manage profile and bookings
 
 ### Host
 - All guest features
-- List properties
-- Manage bookings for their properties
+- List and manage properties
+- View bookings for their properties
 
 ### Admin
-- All user features
 - Full platform management
-- View analytics
+- View analytics and statistics
+- Manage users, properties, and bookings
 
-## Usage
+## Key Features Implementation
 
-### As a Guest
-1. Sign up / Login
-2. Browse properties on home page
-3. Use filters to search
-4. Click on property for details
-5. Select dates and book
-6. Complete payment with Razorpay
+### Authentication System
+- JWT-based authentication with secure token storage
+- Role-based access control (user, host, admin)
+- Password validation and hashing with bcryptjs
 
-### As a Host
-1. Sign up as Host
-2. Navigate to "My Properties"
-3. Create a new property
-4. Upload images and details
-5. View bookings for your properties
+### Property Management
+- Image upload with Multer
+- Advanced property filtering (location, price, amenities)
+- Property types: apartment, house, villa, room
+- Detailed property information with host details
 
-### As an Admin
-1. Login as admin user
-2. Visit admin panel
-3. View dashboard statistics
-4. Manage users, properties, and bookings
-
-## Security Features
-
-- Password hashing with bcryptjs
-- JWT authentication
-- Protected API routes with role-based access
-- Secure payment processing with Razorpay
-- Input validation
-- CORS enabled
-
-## Future Enhancements
-
-- Email notifications for bookings
-- Reviews and ratings system
-- Wishlist functionality
-- Advanced property search filters
-- Property availability calendar
-- Real-time chat with hosts
-- Referral program
-- Multi-language support
-- Payment refund system
-
-## Troubleshooting
-
-### MongoDB Connection Error
-- Ensure MongoDB is running
-- Check MONGO_URI in .env file
-- Verify database name
-
-### API Not Connecting
-- Check backend is running on port 5000
-- Verify CORS configuration
-- Check proxy setting in frontend package.json
-
-### Payment Issues
-- Verify Razorpay keys are correct
-- Use Razorpay test keys for development
-- Check Razorpay API version compatibility
-
-## License
-
-This project is part of WSA Academy coursework.
-
-## Support
-
-For issues or questions, please contact the development team or refer to the documentation.
-
----
-
-**Happy Booking! 🎉**
+### Booking System
+- Date validation for check-in/check-out
+- Guest capacity validation
+- Real-time availability checking
+- Booking
